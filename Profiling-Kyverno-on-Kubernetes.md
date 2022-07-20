@@ -24,6 +24,23 @@ Forwarding from [::1]:6060 -> 6060
 
 The HTTP endpoint will now be available as a local port.
 
+You can use loadbalancer type of service to expose Kyverno endpoint, an example service manifest is given below:
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: pproc-service
+  namespace: kyverno
+spec:
+  selector:
+    app: kyverno
+  ports:
+    - protocol: TCP
+      port: 6060
+      targetPort: 6060
+  type: LoadBalancer
+```
+
 ## Generate the data
 You can then generate the file for the **memory** profile with curl and pipe the data to a file:
 ````shell
